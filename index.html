@@ -2,7 +2,16 @@
 <html lang="vi" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b1024" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kho Tài Liệu" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
   <title>Kho Tài Liệu Mở — Lưu trữ & Chia sẻ trên GitHub Pages</title>
   <script src="https://cdn.tailwindcss.com/3.4.17" onerror="window.__twFailed=true"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -540,6 +549,10 @@
       textarea {
         font-size: 16px !important;
       }
+      body {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
     }
   </style>
   <style id="fallbackCss" media="not all">
@@ -713,6 +726,9 @@
             <input id="gateRememberInput" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
             <span>Ghi nhớ tài khoản &amp; mật khẩu</span>
           </label>
+          <button id="gateForgotPwdBtn" type="button" class="text-xs font-semibold text-indigo-600 dark:text-violet-300 hover:underline shrink-0">
+            Quên mật khẩu?
+          </button>
         </div>
 
         <div id="gateFormMessage" class="hidden text-xs p-3 rounded-xl"></div>
@@ -794,6 +810,17 @@
         >
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span>Thêm tài liệu</span>
+        </button>
+
+        <button
+          id="notifBellBtn"
+          type="button"
+          class="relative p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors"
+          aria-label="Thông báo đẩy"
+          title="Trung tâm thông báo &amp; Cài App"
+        >
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span id="notifUnreadBadge" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
         </button>
 
         <button
@@ -1232,6 +1259,14 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="quickPostYoutubeBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-rose-300/70 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-200 transition-colors" title="Đăng link YouTube để xem trực tiếp trên web">
+            <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+            <span>Đăng YouTube</span>
+          </button>
+          <button id="quickSendFileBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-sky-300/70 dark:border-sky-500/40 bg-sky-50 dark:bg-sky-950/50 hover:bg-sky-100 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-200 transition-colors" title="Gửi file trực tiếp cho thành viên hoặc Role">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <span>Gửi file</span>
+          </button>
           <button id="spaceAddCatBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl border border-violet-300/70 dark:border-violet-500/40 bg-violet-50 dark:bg-violet-950/50 hover:bg-violet-100 dark:hover:bg-violet-900/50 text-violet-700 dark:text-violet-200 transition-colors">
             <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
             <span>Thêm tab phân loại</span>
@@ -1281,6 +1316,7 @@
           <option value="xlsx">Excel (XLSX)</option>
           <option value="pptx">Slide (PPTX)</option>
           <option value="md">Ghi chú / Markdown</option>
+          <option value="video">Video / YouTube</option>
           <option value="link">Liên kết web</option>
           <option value="other">Tệp khác</option>
         </select>
@@ -1376,6 +1412,31 @@
         <!-- Preview Area -->
         <div id="viewDocPreviewArea" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/60 p-4 overflow-x-auto"></div>
 
+        <!-- Inline Text / Document Direct Editor (Chỉnh sửa trực tiếp không cần tải về) -->
+        <div id="viewInlineEditorWrap" class="hidden rounded-xl border border-sky-300/70 dark:border-sky-500/40 bg-sky-50/70 dark:bg-sky-950/30 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-sky-900 dark:text-sky-200">
+              <i data-lucide="file-pen-line" class="w-4 h-4"></i>
+              <span>Chỉnh sửa trực tiếp nội dung văn bản</span>
+            </div>
+            <button id="viewCancelInlineEditBtn" type="button" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">Hủy</button>
+          </div>
+          <div>
+            <label for="viewEditTitleInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Tiêu đề tài liệu</label>
+            <input id="viewEditTitleInput" type="text" class="w-full px-3 py-2 text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="viewEditContentInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nội dung văn bản (hỗ trợ Markdown — lưu trực tiếp lên Cloud)</label>
+            <textarea id="viewEditContentInput" rows="10" placeholder="Nhập hoặc chỉnh sửa trực tiếp nội dung văn bản tại đây..." class="w-full px-3 py-2 text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-sky-500 font-mono leading-relaxed"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button id="viewSaveInlineEditBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl btn-primary-glow text-white">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i>
+              <span>Lưu thay đổi &amp; Đồng bộ Cloud</span>
+            </button>
+          </div>
+        </div>
+
         <!-- Admin Per-Document Access Control Panel -->
         <div id="viewPermEditorWrap" class="hidden rounded-xl border border-violet-300/60 dark:border-violet-500/35 bg-violet-50/70 dark:bg-violet-950/30 p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
@@ -1436,6 +1497,10 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+          <button id="viewEditTextBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-sky-300/70 dark:border-sky-500/40 bg-sky-50 dark:bg-sky-950/50 hover:bg-sky-100 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 transition-colors">
+            <i data-lucide="file-pen-line" class="w-4 h-4"></i>
+            <span>Chỉnh sửa trực tiếp</span>
+          </button>
           <button id="viewEditPermBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-violet-300/70 dark:border-violet-500/40 bg-violet-50 dark:bg-violet-950/50 hover:bg-violet-100 dark:hover:bg-violet-900/50 text-violet-700 dark:text-violet-300 transition-colors">
             <i data-lucide="user-check" class="w-4 h-4"></i>
             <span>Phân quyền xem</span>
@@ -1524,6 +1589,7 @@
               <option value="xlsx">Excel (XLSX)</option>
               <option value="pptx">Slide (PPTX)</option>
               <option value="md">Ghi chú / Markdown</option>
+              <option value="video">Video / YouTube</option>
               <option value="link">Liên kết web</option>
               <option value="other">Tệp khác</option>
             </select>
@@ -1540,7 +1606,7 @@
           </div>
 
           <div class="sm:col-span-2" id="urlFieldWrap">
-            <label for="docUrlInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Đường dẫn tệp (Google Drive, GitHub, PDF...)</label>
+            <label for="docUrlInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Đường dẫn YouTube, Google Drive / Docs, hoặc link tệp...</label>
             <input id="docUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
           </div>
 
@@ -1939,6 +2005,68 @@
     </div>
   </div>
 
+  <!-- ==================== NOTIFICATION CENTER & PWA INSTALL MODAL ==================== -->
+  <div id="notifModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm modal-backdrop">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden modal-panel">
+      <div class="shrink-0 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="bell-ring" class="w-5 h-5 text-violet-500"></i>
+          <h2 class="text-base sm:text-lg font-bold">Thông báo đẩy &amp; App di động</h2>
+        </div>
+        <button id="closeNotifModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Đóng">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 min-h-0 p-5 pb-7 overflow-y-auto scrollbar-thin space-y-4">
+        <!-- Push Notification Status & Controls -->
+        <div class="p-3.5 rounded-xl bg-violet-50/70 dark:bg-violet-950/35 border border-violet-200/80 dark:border-violet-700/50 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">Thông báo đẩy thiết bị</div>
+              <div id="pushNotifStatusText" class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">Chưa bật — bấm bật để nhận báo ngay khi có tài liệu, video hoặc file gửi riêng.</div>
+            </div>
+            <span id="pushNotifStatusPill" class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0">Chưa bật</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="enablePushNotifBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-xl btn-primary-glow text-white">
+              <i data-lucide="bell-plus" class="w-3.5 h-3.5"></i>
+              <span>Bật thông báo đẩy</span>
+            </button>
+            <button id="testPushNotifBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-violet-400">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              <span>Thử thông báo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- iOS & Android PWA Install Card -->
+        <div class="p-3.5 rounded-xl bg-sky-50/70 dark:bg-sky-950/35 border border-sky-200/80 dark:border-sky-700/50 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-sky-900 dark:text-sky-200">
+              <i data-lucide="smartphone" class="w-4 h-4"></i>
+              <span>Cài làm App trên iOS &amp; Android</span>
+            </div>
+            <button id="pwaInstallBtn" type="button" class="hidden px-3 py-1 text-xs font-semibold rounded-lg bg-sky-600 hover:bg-sky-700 text-white">Cài App ngay</button>
+          </div>
+          <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+            <strong>iPhone (iOS):</strong> Mở bằng Safari → bấm nút <strong>Chia sẻ (□↑)</strong> → chọn <strong>Thêm vào MH chính</strong>, sau đó mở từ biểu tượng ngoài màn hình chính và bấm <em>Bật thông báo đẩy</em> để nhận thông báo cả khi tắt màn hình.<br />
+            <strong>Android:</strong> Bấm nút <strong>Cài App ngay</strong> (hoặc menu ⋮ → <em>Cài đặt ứng dụng</em>) để dùng toàn màn hình và nhận thông báo đẩy.
+          </p>
+        </div>
+
+        <!-- Recent Notifications Feed -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Thông báo mới nhận</span>
+            <button id="markAllNotifsReadBtn" type="button" class="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Đánh dấu đã đọc</button>
+          </div>
+          <div id="notifListContainer" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== CONFIRM DELETE MODAL ==================== -->
   <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm modal-backdrop">
     <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4 overflow-y-auto modal-panel">
@@ -2161,6 +2289,7 @@
       xlsx: { label: 'Excel', icon: 'file-spreadsheet', badge: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60', iconBg: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400' },
       pptx: { label: 'Slide', icon: 'presentation',     badge: 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800/60', iconBg: 'bg-amber-100 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400' },
       md:   { label: 'Ghi chú', icon: 'file-code',      badge: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700',  iconBg: 'bg-slate-200/80 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
+      video:{ label: 'Video', icon: 'youtube',          badge: 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200 dark:border-rose-800/60',           iconBg: 'bg-rose-100 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400' },
       link: { label: 'Link',  icon: 'globe',            badge: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60', iconBg: 'bg-indigo-100 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400' },
       other:{ label: 'Tệp',   icon: 'file',             badge: 'bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border-purple-200 dark:border-purple-800/60', iconBg: 'bg-purple-100 text-purple-600 dark:bg-purple-950/70 dark:text-purple-400' },
     };
@@ -2981,6 +3110,77 @@
       });
     }
 
+    function extractYouTubeId(rawUrl) {
+      const url = String(rawUrl || '').trim();
+      if (!url) return '';
+      const m = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+      return m ? m[1] : '';
+    }
+
+    function buildInlineDrivePreviewUrl(rawUrl) {
+      const url = String(rawUrl || '').trim();
+      if (!url) return '';
+      const driveFile = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i);
+      if (driveFile) return `https://drive.google.com/file/d/${driveFile[1]}/preview`;
+      const gDocs = url.match(/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([A-Za-z0-9_-]+)/i);
+      if (gDocs) return `https://docs.google.com/${gDocs[1]}/d/${gDocs[2]}/preview`;
+      return '';
+    }
+
+    async function extractDocxPlainText(file) {
+      if (typeof DecompressionStream === 'undefined') return '';
+      try {
+        const buf = new Uint8Array(await file.arrayBuffer());
+        const view = new DataView(buf.buffer);
+        let eocd = -1;
+        for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65558); i--) {
+          if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+        }
+        if (eocd === -1) return '';
+        const cdSize = view.getUint32(eocd + 12, true);
+        const cdOffset = view.getUint32(eocd + 16, true);
+        let p = cdOffset;
+        const dec = new TextDecoder('utf-8');
+        while (p < cdOffset + cdSize) {
+          if (view.getUint32(p, true) !== 0x02014b50) break;
+          const compMethod = view.getUint16(p + 10, true);
+          const compSize = view.getUint32(p + 20, true);
+          const nameLen = view.getUint16(p + 28, true);
+          const extraLen = view.getUint16(p + 30, true);
+          const commentLen = view.getUint16(p + 32, true);
+          const localOffset = view.getUint32(p + 42, true);
+          const entryName = dec.decode(buf.subarray(p + 46, p + 46 + nameLen));
+          if (entryName === 'word/document.xml') {
+            const lNameLen = view.getUint16(localOffset + 26, true);
+            const lExtraLen = view.getUint16(localOffset + 28, true);
+            const dataStart = localOffset + 30 + lNameLen + lExtraLen;
+            const rawBytes = buf.subarray(dataStart, dataStart + compSize);
+            let xmlText = '';
+            if (compMethod === 0) {
+              xmlText = dec.decode(rawBytes);
+            } else if (compMethod === 8) {
+              const ds = new DecompressionStream('deflate-raw');
+              const writer = ds.writable.getWriter();
+              writer.write(rawBytes);
+              writer.close();
+              const outBuf = await new Response(ds.readable).arrayBuffer();
+              xmlText = dec.decode(outBuf);
+            }
+            if (!xmlText) return '';
+            const parser = new DOMParser();
+            const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+            const paragraphs = Array.from(xmlDoc.getElementsByTagName('w:p')).map((pNode) => {
+              const texts = Array.from(pNode.getElementsByTagName('w:t')).map((t) => t.textContent || '');
+              return texts.join('');
+            });
+            return paragraphs.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+          }
+          p += 46 + nameLen + extraLen + commentLen;
+        }
+      } catch (_e) { /* fallback cleanly */ }
+      return '';
+    }
+
     function openViewModal(docId) {
       const doc = state.docs.find((d) => d.id === docId);
       if (!doc) return;
@@ -3018,23 +3218,43 @@
       ).join('');
 
       const previewArea = document.getElementById('viewDocPreviewArea');
-      if (doc.dataUrl && doc.mimeType && doc.mimeType.startsWith('image/')) {
-        previewArea.innerHTML = `<img src="${doc.dataUrl}" alt="${escapeHtml(doc.title)}" class="max-w-full h-auto rounded-lg mx-auto" />`;
+      const ytId = extractYouTubeId(doc.url);
+      const drivePreviewUrl = buildInlineDrivePreviewUrl(doc.url);
+      const parts = [];
+      if (ytId) {
+        parts.push(`
+          <div class="relative w-full overflow-hidden rounded-xl bg-black shadow-lg" style="padding-top: 56.25%;">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/${escapeHtml(ytId)}?rel=0"
+              title="${escapeHtml(doc.title)}"
+              class="absolute inset-0 w-full h-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+        `);
+      } else if (doc.dataUrl && doc.mimeType && doc.mimeType.startsWith('image/')) {
+        parts.push(`<img src="${doc.dataUrl}" alt="${escapeHtml(doc.title)}" class="max-w-full h-auto rounded-lg mx-auto" />`);
       } else if (doc.dataUrl && doc.mimeType === 'application/pdf') {
-        previewArea.innerHTML = `<iframe src="${doc.dataUrl}" title="${escapeHtml(doc.title)}" class="w-full h-96 rounded-lg border-0"></iframe>`;
-      } else if (doc.content && doc.content.trim()) {
-        previewArea.innerHTML = `<div class="markdown-body text-sm text-slate-700 dark:text-slate-200">${renderSimpleMarkdown(doc.content)}</div>`;
-      } else if (doc.url) {
-        previewArea.innerHTML = `
+        parts.push(`<iframe src="${doc.dataUrl}" title="${escapeHtml(doc.title)}" class="w-full h-[60vh] min-h-[360px] rounded-lg border-0"></iframe>`);
+      } else if (drivePreviewUrl) {
+        parts.push(`<iframe src="${escapeHtml(drivePreviewUrl)}" title="${escapeHtml(doc.title)}" class="w-full h-[60vh] min-h-[360px] rounded-lg border-0 bg-white" allow="autoplay"></iframe>`);
+      }
+
+      if (doc.content && doc.content.trim()) {
+        parts.push(`<div class="markdown-body text-sm text-slate-700 dark:text-slate-200 ${parts.length ? 'mt-4 pt-4 border-t border-slate-200 dark:border-slate-700' : ''}">${renderSimpleMarkdown(doc.content)}</div>`);
+      } else if (parts.length === 0 && doc.url) {
+        parts.push(`
           <div class="text-center py-6 space-y-2">
             <p class="text-sm text-slate-600 dark:text-slate-300">Tài liệu này được lưu trữ tại đường dẫn bên ngoài:</p>
             <p class="text-xs font-mono text-indigo-600 dark:text-indigo-400 break-all px-3">${escapeHtml(doc.url)}</p>
             <p class="text-xs text-slate-500 dark:text-slate-400">Nhấn nút <strong>Mở / Tải xuống</strong> bên dưới để xem toàn bộ tệp.</p>
           </div>
-        `;
-      } else {
-        previewArea.innerHTML = `<p class="text-sm text-slate-500 dark:text-slate-400 text-center py-6">Chưa có nội dung xem trước cho tài liệu này.</p>`;
+        `);
+      } else if (parts.length === 0) {
+        parts.push(`<p class="text-sm text-slate-500 dark:text-slate-400 text-center py-6">Chưa có nội dung xem trước cho tài liệu này. Bạn có thể bấm <strong>Chỉnh sửa trực tiếp</strong> để soạn nội dung.</p>`);
       }
+      previewArea.innerHTML = parts.join('');
 
       const extBtn = document.getElementById('viewOpenExternalBtn');
       const dlBtn = document.getElementById('viewDownloadLocalBtn');
@@ -3057,6 +3277,15 @@
       const permEditorWrap = document.getElementById('viewPermEditorWrap');
       if (editPermBtn) editPermBtn.classList.toggle('hidden', !canCurrentUserDeleteDocs());
       if (permEditorWrap) permEditorWrap.classList.add('hidden');
+
+      const curEmail = (state.currentUser && state.currentUser.email || '').toLowerCase();
+      const isAuthor = Boolean(curEmail && doc.authorEmail && doc.authorEmail.toLowerCase() === curEmail);
+      const canInlineEdit = !doc.fromGithub && (isCurrentUserAdmin() || canCurrentUserDeleteDocs() || canCurrentUserAddToSpace(doc.space || 'shared') || isAuthor);
+      const editTextBtn = document.getElementById('viewEditTextBtn');
+      const inlineEditorWrap = document.getElementById('viewInlineEditorWrap');
+      if (editTextBtn) editTextBtn.classList.toggle('hidden', !canInlineEdit);
+      if (inlineEditorWrap) inlineEditorWrap.classList.add('hidden');
+
       const copyContentBtn = document.getElementById('viewCopyContentBtn');
       copyContentBtn.classList.toggle('hidden', !(doc.content && doc.content.trim()));
 
@@ -3065,6 +3294,8 @@
     }
 
     function closeViewModal() {
+      const previewArea = document.getElementById('viewDocPreviewArea');
+      if (previewArea) previewArea.innerHTML = '';
       document.getElementById('viewModal').classList.add('hidden');
       state.activeDocId = null;
     }
@@ -3087,9 +3318,10 @@
       }
     }
 
-    function openAddModal(forcedSpace = null) {
+    function openAddModal(forcedSpace = null, preset = null) {
       const targetSp = forcedSpace || (['class1', 'class2', 'commander'].includes(state.activeSpace) ? state.activeSpace : 'shared');
-      if (!canCurrentUserAddToSpace(targetSp)) {
+      const allowQuickSend = (preset === 'sendFile' || preset === 'youtube') && Boolean(state.currentUser);
+      if (!allowQuickSend && !canCurrentUserAddToSpace(targetSp)) {
         showToast('Vai trò của bạn chưa được cấp quyền thêm tài liệu vào không gian này.', 'error');
         return;
       }
@@ -3111,14 +3343,18 @@
         else spaceSel.value = 'shared';
         populateAddDocCategorySelect(spaceSel.value);
       }
-      document.getElementById('docVisibilityInput').value = 'all';
-      document.getElementById('addDocAllowedWrap').classList.add('hidden');
+      const isSendPreset = preset === 'sendFile';
+      const isYtPreset = preset === 'youtube';
+      document.getElementById('docVisibilityInput').value = isSendPreset ? 'restricted' : 'all';
+      document.getElementById('addDocAllowedWrap').classList.toggle('hidden', !isSendPreset);
+      if (isYtPreset) document.getElementById('docTypeInput').value = 'video';
       renderRoleCheckboxChips('addDocRoleCheckboxes', []);
       renderUserCheckboxChips('addDocUserCheckboxes', [], []);
       document.getElementById('fileDropLabel').textContent = 'Chọn tệp từ máy tính';
-      setAddMode('link');
+      setAddMode(isSendPreset ? 'file' : 'link');
       document.getElementById('addModal').classList.remove('hidden');
       lucide.createIcons();
+      if (isYtPreset) document.getElementById('docUrlInput')?.focus();
     }
 
     function closeAddModal() {
@@ -3137,14 +3373,17 @@
       document.getElementById('docTypeInput').value = type;
       document.getElementById('docSizeInput').value = formatBytes(file.size);
 
+      const extLower = (file.name.split('.').pop() || '').toLowerCase();
+      const isPlainTextExt = ['md', 'txt', 'csv', 'json', 'log', 'html', 'htm', 'xml', 'js', 'css'].includes(extLower) || (file.type && file.type.startsWith('text/'));
       const maxEmbedBytes = 2 * 1024 * 1024;
       if (file.size <= maxEmbedBytes) {
         const reader = new FileReader();
-        if (type === 'md') {
+        if (isPlainTextExt) {
           reader.onload = () => {
             const textContent = String(reader.result || '');
             document.getElementById('docContentInput').value = textContent;
             state.uploadedFileMeta = { fileName: file.name, mimeType: file.type || 'text/plain', dataUrl: null };
+            showToast('Đã đọc nội dung văn bản — có thể xem và chỉnh sửa trực tiếp trên web!', 'success');
           };
           reader.readAsText(file);
         } else {
@@ -3152,6 +3391,14 @@
             state.uploadedFileMeta = { fileName: file.name, mimeType: file.type || 'application/octet-stream', dataUrl: reader.result };
           };
           reader.readAsDataURL(file);
+          if (extLower === 'docx') {
+            extractDocxPlainText(file).then((docxText) => {
+              if (docxText && !document.getElementById('docContentInput').value.trim()) {
+                document.getElementById('docContentInput').value = docxText;
+                showToast('Đã trích xuất nội dung file Word để xem & chỉnh sửa trực tiếp!', 'success');
+              }
+            });
+          }
         }
       } else {
         state.uploadedFileMeta = { fileName: file.name, mimeType: file.type, dataUrl: null };
@@ -3842,6 +4089,8 @@
         : 'py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all';
       document.getElementById('gateNameWrap').classList.toggle('hidden', !isReg);
       document.getElementById('gateRoleNotice').classList.toggle('hidden', !isReg);
+      const forgotBtn = document.getElementById('gateForgotPwdBtn');
+      if (forgotBtn) forgotBtn.classList.toggle('hidden', isReg);
       const gateEmailLabel = document.getElementById('gateEmailLabel');
       const gateEmailInput = document.getElementById('gateEmailInput');
       if (gateEmailLabel && gateEmailInput) {
@@ -3854,6 +4103,52 @@
       }
       document.getElementById('gateSubmitLabel').textContent = isReg ? 'Tạo tài khoản mới' : 'Đăng nhập vào kho tài liệu';
       document.getElementById('gateFormMessage').classList.add('hidden');
+    }
+
+    async function handleForgotPassword() {
+      const rawId = (document.getElementById('gateEmailInput')?.value || '').trim();
+      if (!rawId) {
+        showInlineMsg('gateFormMessage', 'Vui lòng nhập Gmail đã đăng ký vào ô phía trên rồi bấm "Quên mật khẩu?".', 'error');
+        document.getElementById('gateEmailInput')?.focus();
+        return;
+      }
+      const resolvedEmail = (typeof resolveLoginIdentifier === 'function' ? resolveLoginIdentifier(rawId) : rawId).trim().toLowerCase();
+      if (!resolvedEmail || !resolvedEmail.includes('@')) {
+        showInlineMsg('gateFormMessage', 'Vui lòng nhập đúng địa chỉ Gmail (VD: ten@gmail.com) để nhận link đặt lại mật khẩu.', 'error');
+        document.getElementById('gateEmailInput')?.focus();
+        return;
+      }
+      const prov = (AUTH_API_CONFIG && AUTH_API_CONFIG.provider) || 'firebase';
+      const apiKey = (AUTH_API_CONFIG && AUTH_API_CONFIG.apiKey || '').trim();
+      if (prov === 'firebase' && apiKey) {
+        showInlineMsg('gateFormMessage', `Đang gửi email đặt lại mật khẩu tới ${resolvedEmail}...`, 'info');
+        try {
+          const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ requestType: 'PASSWORD_RESET', email: resolvedEmail }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            const code = (data && data.error && data.error.message) || '';
+            const msg = code.includes('EMAIL_NOT_FOUND')
+              ? `Không tìm thấy tài khoản nào đăng ký với ${resolvedEmail}.`
+              : code.includes('INVALID_EMAIL')
+              ? 'Địa chỉ Gmail không hợp lệ.'
+              : code.includes('TOO_MANY_ATTEMPTS')
+              ? 'Bạn vừa gửi quá nhiều yêu cầu, vui lòng thử lại sau ít phút.'
+              : (code || 'Không thể gửi email đặt lại mật khẩu.');
+            showInlineMsg('gateFormMessage', msg, 'error');
+            return;
+          }
+          showInlineMsg('gateFormMessage', `Đã gửi email đặt lại mật khẩu tới ${resolvedEmail}! Hãy kiểm tra Hộp thư đến (hoặc Thư rác / Spam) và bấm vào liên kết để đổi mật khẩu mới.`, 'success');
+          showToast('Đã gửi mail khôi phục mật khẩu!', 'success');
+        } catch (_err) {
+          showInlineMsg('gateFormMessage', 'Lỗi kết nối mạng khi gửi email đặt lại mật khẩu.', 'error');
+        }
+        return;
+      }
+      showInlineMsg('gateFormMessage', 'Chưa cấu hình Firebase API Key để gửi email đặt lại mật khẩu.', 'error');
     }
 
     async function handleGateAuthSubmit(e) {
@@ -4283,6 +4578,7 @@
         }
 
         if (incoming) {
+          detectAndNotifyNewDocs(incoming);
           state.docs = incoming;
           state.isCloudSynced = true;
           saveLocalDocs();
@@ -4702,6 +4998,7 @@
         if (data && data.fields && data.fields.payload && typeof data.fields.payload.stringValue === 'string') {
           const cloudAtt = JSON.parse(data.fields.payload.stringValue);
           if (Array.isArray(cloudAtt)) {
+            detectAndNotifyNewAttendance(cloudAtt);
             state.attendance = cloudAtt;
             saveAttendanceLocal();
             if (typeof renderAttendance === 'function') renderAttendance();
@@ -5705,6 +6002,59 @@
         if (e.target.files && e.target.files[0]) handleFileSelected(e.target.files[0]);
       });
 
+      const docUrlInp = document.getElementById('docUrlInput');
+      if (docUrlInp) {
+        docUrlInp.addEventListener('input', () => {
+          if (extractYouTubeId(docUrlInp.value)) {
+            const typeSel = document.getElementById('docTypeInput');
+            if (typeSel) typeSel.value = 'video';
+          }
+        });
+      }
+
+      const quickYtBtn = document.getElementById('quickPostYoutubeBtn');
+      if (quickYtBtn) quickYtBtn.addEventListener('click', () => openAddModal(null, 'youtube'));
+      const quickSendBtn = document.getElementById('quickSendFileBtn');
+      if (quickSendBtn) quickSendBtn.addEventListener('click', () => openAddModal(null, 'sendFile'));
+
+      const viewEditTextBtn = document.getElementById('viewEditTextBtn');
+      const viewInlineEditorWrap = document.getElementById('viewInlineEditorWrap');
+      const viewCancelInlineEditBtn = document.getElementById('viewCancelInlineEditBtn');
+      const viewSaveInlineEditBtn = document.getElementById('viewSaveInlineEditBtn');
+      if (viewEditTextBtn && viewInlineEditorWrap) {
+        viewEditTextBtn.addEventListener('click', () => {
+          const doc = state.docs.find((d) => d.id === state.activeDocId);
+          if (!doc) return;
+          document.getElementById('viewEditTitleInput').value = doc.title || '';
+          document.getElementById('viewEditContentInput').value = doc.content || '';
+          viewInlineEditorWrap.classList.remove('hidden');
+          viewInlineEditorWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          lucide.createIcons();
+        });
+      }
+      if (viewCancelInlineEditBtn && viewInlineEditorWrap) {
+        viewCancelInlineEditBtn.addEventListener('click', () => {
+          viewInlineEditorWrap.classList.add('hidden');
+        });
+      }
+      if (viewSaveInlineEditBtn && viewInlineEditorWrap) {
+        viewSaveInlineEditBtn.addEventListener('click', () => {
+          const doc = state.docs.find((d) => d.id === state.activeDocId);
+          if (!doc) return;
+          const nextTitle = (document.getElementById('viewEditTitleInput').value || '').trim();
+          const nextContent = document.getElementById('viewEditContentInput').value || '';
+          if (nextTitle) doc.title = nextTitle;
+          doc.content = nextContent;
+          doc.date = new Date().toISOString().slice(0, 10);
+          saveLocalDocs();
+          viewInlineEditorWrap.classList.add('hidden');
+          openViewModal(doc.id);
+          renderAll();
+          if (hasActiveSyncApi()) pushDocsToSyncApi(false);
+          else showToast('Đã lưu chỉnh sửa nội dung văn bản!', 'success');
+        });
+      }
+
       document.getElementById('addDocForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const title = document.getElementById('docTitleInput').value.trim();
@@ -5719,6 +6069,7 @@
           category: document.getElementById('docCategoryInput').value,
           type: document.getElementById('docTypeInput').value,
           author: document.getElementById('docAuthorInput').value.trim() || 'Người đóng góp',
+          authorEmail: (state.currentUser && state.currentUser.email) ? state.currentUser.email.toLowerCase() : '',
           date: new Date().toISOString().slice(0, 10),
           size: document.getElementById('docSizeInput').value.trim() || '—',
           views: 0,
@@ -6265,6 +6616,7 @@
       document.getElementById('gateTabLoginBtn').addEventListener('click', () => setGateFormMode('login'));
       document.getElementById('gateTabRegisterBtn').addEventListener('click', () => setGateFormMode('register'));
       document.getElementById('gateAuthForm').addEventListener('submit', handleGateAuthSubmit);
+      document.getElementById('gateForgotPwdBtn')?.addEventListener('click', handleForgotPassword);
 
       // User Profile & Avatar Editor wiring
       const populateProfileForm = () => {
@@ -6812,6 +7164,259 @@
       draw(0);
     }
 
+    // ==================== PWA (iOS/Android) & PUSH NOTIFICATIONS ====================
+    const STORAGE_KEY_NOTIFS = 'open_doc_hub_notifs_v1';
+    let swRegistration = null;
+    let deferredInstallPrompt = null;
+    let knownDocIds = null;
+    let knownAttIds = null;
+    let notifItems = [];
+
+    function loadNotifsLocal() {
+      try {
+        const raw = safeGetStorage(STORAGE_KEY_NOTIFS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) notifItems = parsed.slice(0, 40);
+        }
+      } catch (_e) { notifItems = []; }
+    }
+
+    function saveNotifsLocal() {
+      safeSetStorage(STORAGE_KEY_NOTIFS, JSON.stringify(notifItems.slice(0, 40)));
+    }
+
+    function updatePushNotifStatusUI() {
+      const txtEl = document.getElementById('pushNotifStatusText');
+      const pillEl = document.getElementById('pushNotifStatusPill');
+      const btnEl = document.getElementById('enablePushNotifBtn');
+      const unread = notifItems.filter((n) => !n.read).length;
+      const badge = document.getElementById('notifUnreadBadge');
+      if (badge) {
+        badge.textContent = unread > 9 ? '9+' : String(unread);
+        badge.classList.toggle('hidden', unread === 0);
+      }
+
+      if (!('Notification' in window)) {
+        if (txtEl) txtEl.textContent = 'Trình duyệt này chưa hỗ trợ Thông báo đẩy. Trên iPhone, hãy bấm Chia sẻ → Thêm vào MH chính rồi mở lại App.';
+        if (pillEl) { pillEl.textContent = 'Cần cài App'; pillEl.className = 'px-2 py-0.5 text-[10px] font-semibold rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 shrink-0'; }
+        return;
+      }
+      const perm = Notification.permission;
+      if (perm === 'granted') {
+        if (txtEl) txtEl.textContent = 'Đã bật! Bạn sẽ nhận thông báo đẩy ngay khi có tài liệu, video, file gửi riêng hoặc báo quân số mới.';
+        if (pillEl) { pillEl.textContent = 'Đã bật'; pillEl.className = 'px-2 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shrink-0'; }
+        if (btnEl) btnEl.classList.add('hidden');
+      } else if (perm === 'denied') {
+        if (txtEl) txtEl.textContent = 'Thông báo đang bị chặn trong cài đặt trình duyệt. Hãy bật lại quyền Thông báo cho trang web này.';
+        if (pillEl) { pillEl.textContent = 'Bị chặn'; pillEl.className = 'px-2 py-0.5 text-[10px] font-semibold rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-300 shrink-0'; }
+        if (btnEl) btnEl.classList.remove('hidden');
+      } else {
+        if (txtEl) txtEl.textContent = 'Chưa bật — bấm bật để nhận báo ngay khi có tài liệu, video hoặc file gửi riêng.';
+        if (pillEl) { pillEl.textContent = 'Chưa bật'; pillEl.className = 'px-2 py-0.5 text-[10px] font-semibold rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0'; }
+        if (btnEl) btnEl.classList.remove('hidden');
+      }
+    }
+
+    function renderNotifList() {
+      updatePushNotifStatusUI();
+      const box = document.getElementById('notifListContainer');
+      if (!box) return;
+      if (notifItems.length === 0) {
+        box.innerHTML = '<p class="text-xs text-slate-500 dark:text-slate-400 text-center py-5">Chưa có thông báo mới nào.</p>';
+        return;
+      }
+      box.innerHTML = notifItems.map((n) => `
+        <button type="button" data-notif-open="${escapeHtml(n.id)}" class="w-full text-left p-3 rounded-xl border transition-colors ${n.read ? 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800' : 'bg-indigo-50/70 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-700/60'}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-xs font-semibold text-slate-900 dark:text-white">${escapeHtml(n.title)}</div>
+            <span class="text-[10px] text-slate-400 shrink-0">${escapeHtml(n.time || '')}</span>
+          </div>
+          <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 line-clamp-2">${escapeHtml(n.body)}</p>
+        </button>
+      `).join('');
+    }
+
+    function dispatchDevicePushNotification(title, body, docId = '') {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      try {
+        if (swRegistration && swRegistration.active) {
+          swRegistration.active.postMessage({ type: 'SHOW_NOTIF', title, body, docId });
+        } else if (swRegistration && swRegistration.showNotification) {
+          swRegistration.showNotification(title, { body, tag: 'ktl-' + Date.now(), renotify: true });
+        } else {
+          new Notification(title, { body });
+        }
+      } catch (_e) {
+        try { new Notification(title, { body }); } catch (_e2) { /* ignore */ }
+      }
+    }
+
+    function pushLocalNotificationItem(title, body, target = {}) {
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      notifItems.unshift({
+        id: 'nt-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        title,
+        body,
+        time: timeStr,
+        read: false,
+        docId: target.docId || '',
+        space: target.space || '',
+      });
+      if (notifItems.length > 40) notifItems = notifItems.slice(0, 40);
+      saveNotifsLocal();
+      renderNotifList();
+      dispatchDevicePushNotification(title, body, target.docId || '');
+    }
+
+    function detectAndNotifyNewDocs(incomingDocs) {
+      if (!Array.isArray(incomingDocs)) return;
+      if (knownDocIds === null) {
+        knownDocIds = new Set(incomingDocs.map((d) => d && d.id).filter(Boolean));
+        return;
+      }
+      const myEmail = (state.currentUser && state.currentUser.email || '').toLowerCase();
+      incomingDocs.forEach((doc) => {
+        if (!doc || !doc.id || knownDocIds.has(doc.id)) return;
+        knownDocIds.add(doc.id);
+        if (myEmail && doc.authorEmail && doc.authorEmail.toLowerCase() === myEmail) return;
+        if (!canUserViewDoc(doc)) return;
+        const isPrivate = doc.visibility === 'restricted';
+        const isYt = Boolean(extractYouTubeId(doc.url));
+        const title = isPrivate
+          ? `File gửi riêng cho bạn: ${doc.title}`
+          : isYt
+          ? `Video YouTube mới: ${doc.title}`
+          : `Tài liệu mới: ${doc.title}`;
+        const body = `${doc.author || 'Thành viên'} vừa đăng trong ${doc.category || 'Kho tài liệu'}.`;
+        pushLocalNotificationItem(title, body, { docId: doc.id, space: doc.space || 'shared' });
+      });
+    }
+
+    function detectAndNotifyNewAttendance(incomingAtt) {
+      if (!Array.isArray(incomingAtt)) return;
+      if (knownAttIds === null) {
+        knownAttIds = new Set(incomingAtt.map((a) => a && a.id).filter(Boolean));
+        return;
+      }
+      if (!canCurrentUserReportAttendance()) return;
+      const myEmail = (state.currentUser && state.currentUser.email || '').toLowerCase();
+      incomingAtt.forEach((item) => {
+        if (!item || !item.id || knownAttIds.has(item.id)) return;
+        knownAttIds.add(item.id);
+        if (myEmail && item.reporterEmail && item.reporterEmail.toLowerCase() === myEmail) return;
+        const clsName = item.classId === 'class2' ? 'Y56A2' : 'Y55A2';
+        pushLocalNotificationItem(
+          `Báo quân số ${clsName} (${item.session || 'Sáng'})`,
+          `Có mặt: ${item.present}/${item.total} — Người báo: ${item.reporterName || 'Thành viên'}.`,
+          { space: 'attendance' }
+        );
+      });
+    }
+
+    function initPwaAndNotifications() {
+      loadNotifsLocal();
+      updatePushNotifStatusUI();
+
+      // Register Service Worker for iOS/Android PWA & Push Notifications
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          swRegistration = reg;
+        }).catch(() => { /* ignore in local file:// preview */ });
+      }
+
+      // Capture Android Chrome PWA install prompt
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const btn = document.getElementById('pwaInstallBtn');
+        if (btn) btn.classList.remove('hidden');
+      });
+
+      const triggerAndroidOrGuideInstall = async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          const pBtn = document.getElementById('pwaInstallBtn');
+          if (pBtn) pBtn.classList.add('hidden');
+          if (choice && choice.outcome === 'accepted') {
+            showToast('Đang cài đặt App lên màn hình chính Android!', 'success');
+          }
+          return;
+        }
+        openNotifModal();
+      };
+
+      const pwaBtn = document.getElementById('pwaInstallBtn');
+      if (pwaBtn) pwaBtn.addEventListener('click', triggerAndroidOrGuideInstall);
+
+      const openNotifModal = () => {
+        renderNotifList();
+        document.getElementById('notifModal')?.classList.remove('hidden');
+        lucide.createIcons();
+      };
+      const closeNotifModal = () => {
+        document.getElementById('notifModal')?.classList.add('hidden');
+      };
+
+      document.getElementById('notifBellBtn')?.addEventListener('click', openNotifModal);
+      document.getElementById('closeNotifModalBtn')?.addEventListener('click', closeNotifModal);
+      document.getElementById('notifModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'notifModal') closeNotifModal();
+      });
+
+      document.getElementById('enablePushNotifBtn')?.addEventListener('click', async () => {
+        if (!('Notification' in window)) {
+          showToast('Trên iPhone, hãy bấm Chia sẻ → Thêm vào MH chính trước để bật thông báo đẩy!', 'info');
+          return;
+        }
+        const res = await Notification.requestPermission();
+        updatePushNotifStatusUI();
+        if (res === 'granted') {
+          showToast('Đã bật thông báo đẩy thành công!', 'success');
+          dispatchDevicePushNotification('Kho Tài Liệu Mở', 'Thông báo đẩy đã sẵn sàng trên thiết bị của bạn!');
+        } else {
+          showToast('Bạn chưa cho phép thông báo đẩy.', 'error');
+        }
+      });
+
+      document.getElementById('testPushNotifBtn')?.addEventListener('click', () => {
+        if (!('Notification' in window) || Notification.permission !== 'granted') {
+          showToast('Hãy bấm "Bật thông báo đẩy" trước nhé!', 'info');
+          return;
+        }
+        dispatchDevicePushNotification('Thử thông báo đẩy', 'Thông báo từ Kho Tài Liệu Mở hoạt động ổn định!');
+        showToast('Đã gửi thông báo thử tới thiết bị!', 'success');
+      });
+
+      document.getElementById('markAllNotifsReadBtn')?.addEventListener('click', () => {
+        notifItems.forEach((n) => { n.read = true; });
+        saveNotifsLocal();
+        renderNotifList();
+      });
+
+      document.getElementById('notifListContainer')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-notif-open]');
+        if (!btn) return;
+        const nid = btn.getAttribute('data-notif-open');
+        const item = notifItems.find((n) => n.id === nid);
+        if (!item) return;
+        item.read = true;
+        saveNotifsLocal();
+        renderNotifList();
+        closeNotifModal();
+        if (item.docId) {
+          openViewModal(item.docId);
+        } else if (item.space) {
+          state.activeSpace = item.space;
+          updateSpaceTabsUI();
+        }
+      });
+
+    }
+
     // ==================== INIT ====================
     window.addEventListener('DOMContentLoaded', () => {
       if (window.__twFailed || typeof window.tailwind === 'undefined') {
@@ -6821,6 +7426,7 @@
       initTheme();
       initGalaxyStarfield();
       initData();
+      initPwaAndNotifications();
       updateSyncStatusUI();
       updateAuthUI();
       loadRememberedCredentials();
