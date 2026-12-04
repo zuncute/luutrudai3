@@ -871,9 +871,9 @@
       </div>
     </section>
 
-    <!-- Workspace & Class Navigation Tabs (Kho chung / Y55A2 / Y56A2 / Báo quân số) -->
+    <!-- Workspace & Class Navigation Tabs (Kho chung / Y55A2 / Y56A2 / Ban chỉ huy / Báo quân số / Bảng điểm) -->
     <section class="glass-surface rounded-2xl border border-slate-200/80 dark:border-slate-800 p-1.5 shadow-sm">
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 text-xs sm:text-sm font-medium">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 text-xs sm:text-sm font-medium">
         <button id="spaceTabSharedBtn" type="button" data-space-tab="shared" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl btn-primary-glow text-white transition-all">
           <i data-lucide="globe" class="w-4 h-4"></i>
           <span>Kho chung</span>
@@ -893,10 +893,14 @@
           <span>Kho Ban chỉ huy</span>
           <span id="lockBadgeCommander" class="hidden text-[10px] px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400">Khóa</span>
         </button>
-        <button id="spaceTabAttendanceBtn" type="button" data-space-tab="attendance" class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+        <button id="spaceTabAttendanceBtn" type="button" data-space-tab="attendance" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
           <i data-lucide="clipboard-check" class="w-4 h-4"></i>
           <span>Báo quân số</span>
           <span id="lockBadgeAttendance" class="hidden text-[10px] px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400">Khóa</span>
+        </button>
+        <button id="spaceTabGradesBtn" type="button" data-space-tab="grades" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+          <i data-lucide="calculator" class="w-4 h-4 text-sky-500"></i>
+          <span>Bảng điểm</span>
         </button>
       </div>
     </section>
@@ -1095,6 +1099,117 @@
         </div>
 
         <div id="attendanceListContainer" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Grades & Calculator Section (Bảng tự kẻ của học viên + Máy tính thường) -->
+    <section id="gradesSection" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left/Main (8 cols): Student Custom Self-Editable Table (Ô học viên tự kẻ bảng & tự lưu) -->
+        <div class="lg:col-span-8 glass-surface rounded-2xl border border-violet-300/60 dark:border-violet-500/35 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-300 flex items-center justify-center shrink-0">
+                <i data-lucide="table-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Bảng tự kẻ cá nhân</h3>
+                <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Tự thêm/xóa cột, sửa tên cột, thêm dòng và ghi điểm của riêng bạn (tự lưu trên Cloud).</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="sheetAddColBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-700/60 hover:bg-sky-100">
+                <i data-lucide="columns-3" class="w-3.5 h-3.5"></i>
+                <span>+ Cột</span>
+              </button>
+              <button id="sheetAddRowBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-700/60 hover:bg-indigo-100">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>+ Dòng</span>
+              </button>
+              <button id="sheetCopyBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-violet-400">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Chép</span>
+              </button>
+              <button id="sheetSaveBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-xl btn-primary-glow text-white">
+                <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+                <span>Lưu bảng</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Admin-only selector to view & edit any student's private table -->
+          <div id="adminSheetSelectorBar" class="hidden p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/35 border border-amber-300/70 dark:border-amber-700/60 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs font-semibold text-amber-800 dark:text-amber-200">
+              <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+              <span>Quyền Admin — Xem &amp; sửa bảng của:</span>
+            </div>
+            <div class="flex items-center gap-2 flex-1 sm:flex-initial min-w-[220px]">
+              <select id="adminSheetTargetSelect" class="flex-1 px-3 py-1.5 text-xs sm:text-sm rounded-lg bg-white dark:bg-slate-900 border border-amber-300/80 dark:border-amber-700/70 focus:outline-none"></select>
+              <button id="adminSheetReloadBtn" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-200 hover:bg-amber-500/25" title="Tải lại từ Cloud">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="customSheetContainer"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-1">
+            <span>Mẹo: Chạm vào tiêu đề cột để đổi tên cột bất kỳ. Bảng tự động lưu riêng theo tài khoản của bạn.</span>
+            <button id="sheetResetBtn" type="button" class="text-rose-500 hover:underline font-medium">Đặt lại bảng mẫu</button>
+          </div>
+        </div>
+
+        <!-- Right (4 cols): Standard Normal Calculator (Máy tính bình thường) -->
+        <div class="lg:col-span-4 glass-surface rounded-2xl border border-sky-300/60 dark:border-sky-500/35 p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-300 flex items-center justify-center shrink-0">
+                <i data-lucide="calculator" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Máy tính</h3>
+            </div>
+            <button id="stdCalcCopyBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-sky-400">
+              <i data-lucide="copy" class="w-3 h-3"></i>
+              <span>Chép kết quả</span>
+            </button>
+          </div>
+
+          <!-- Calculator Display -->
+          <div class="p-3.5 rounded-2xl bg-slate-900/95 dark:bg-slate-950 border border-slate-700/80 text-right space-y-1">
+            <div id="stdCalcExpr" class="text-xs text-slate-400 min-h-[18px] truncate font-mono"></div>
+            <div id="stdCalcDisplay" class="text-2xl sm:text-3xl font-bold text-white tracking-tight truncate font-mono">0</div>
+          </div>
+
+          <!-- Calculator Keypad -->
+          <div id="stdCalcPad" class="grid grid-cols-4 gap-2 text-sm sm:text-base font-semibold select-none">
+            <button type="button" data-calc-act="clear" class="py-3 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-300 hover:bg-rose-500/25 active:scale-95 transition">C</button>
+            <button type="button" data-calc-act="back" class="py-3 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300/80 dark:hover:bg-slate-700 active:scale-95 transition">⌫</button>
+            <button type="button" data-calc-key="%" class="py-3 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300/80 dark:hover:bg-slate-700 active:scale-95 transition">%</button>
+            <button type="button" data-calc-key="/" class="py-3 rounded-xl bg-sky-500/15 text-sky-700 dark:text-sky-300 hover:bg-sky-500/25 active:scale-95 transition">÷</button>
+
+            <button type="button" data-calc-key="7" class="py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition">7</button>
+            <button type="button" data-calc-key="8" class="py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition">8</button>
+            <button type="button" data-calc-key="9" class="py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition">9</button>
+            <button type="button" data-calc-key="*" class="py-3 rounded-xl bg-sky-500/15 text-sky-700 dark:text-sky-300 hover:bg-sky-500/25 active:scale-95 transition">×</button>
+
+            <button type="button" data-calc-key="4" class="py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition">4</button>
+            <button type="button" data-calc-key="5" class="py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition">5</button>
+            <button type="button" data-calc-key="6" class="py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition">6</button>
+            <button type="button" data-calc-key="-" class="py-3 rounded-xl bg-sky-500/15 text-sky-700 dark:text-sky-300 hover:bg-sky-500/25 active:scale-95 transition">−</button>
+
+            <button type="button" data-calc-key="1" class="py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition">1</button>
+            <button type="button" data-calc-key="2" class="py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition">2</button>
+            <button type="button" data-calc-key="3" class="py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition">3</button>
+            <button type="button" data-calc-key="+" class="py-3 rounded-xl bg-sky-500/15 text-sky-700 dark:text-sky-300 hover:bg-sky-500/25 active:scale-95 transition">+</button>
+
+            <button type="button" data-calc-key="(" class="py-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition">(</button>
+            <button type="button" data-calc-key="0" class="py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition">0</button>
+            <button type="button" data-calc-key="." class="py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition">.</button>
+            <button type="button" data-calc-key=")" class="py-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition">)</button>
+
+            <button type="button" data-calc-act="equals" class="col-span-4 py-3 rounded-xl btn-primary-glow text-white text-base font-bold active:scale-[0.98] transition">=</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1726,6 +1841,10 @@
                 <span>Gửi báo cáo quân số</span>
               </label>
               <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input id="permCanManageGrades" type="checkbox" class="rounded text-indigo-600" />
+                <span>Điền &amp; sửa bảng điểm lớp</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
                 <input id="permIsDefault" type="checkbox" class="rounded text-indigo-600" />
                 <span>Đặt làm Role mặc định</span>
               </label>
@@ -1989,6 +2108,8 @@
     const STORAGE_KEY_ATTENDANCE = 'open_doc_hub_attendance_v1';
     const STORAGE_KEY_CATEGORIES = 'open_doc_hub_space_cats_v1';
     const STORAGE_KEY_ROSTERS = 'open_doc_hub_rosters_v1';
+    const STORAGE_KEY_GRADES = 'open_doc_hub_grades_v1';
+    const STORAGE_KEY_PERSONAL_GRADES = 'open_doc_hub_personal_grades_v1';
 
     const state = {
       docs: [],
@@ -1999,6 +2120,13 @@
       attendance: [],
       spaceCategories: null,
       classRosters: { class1: [], class2: [] },
+      grades: { subjects: { class1: ['Môn học chung'], class2: ['Môn học chung'] }, records: {} },
+      personalGrades: {},
+      activeGradeSubTab: 'personal',
+      activeSheetTargetUid: '',
+      activeGradeClass: '',
+      activeGradeSubject: 'Môn học chung',
+      gradeSquadFilter: 'all',
       rollCallDraft: {},
       activeSpace: 'shared',
       attFilterClass: 'all',
@@ -2281,6 +2409,30 @@
         } catch (e) {
           state.attendance = [];
         }
+      }
+
+      const savedGrades = safeGetStorage(STORAGE_KEY_GRADES);
+      if (savedGrades) {
+        try {
+          const pg = JSON.parse(savedGrades);
+          if (pg && typeof pg === 'object') {
+            state.grades = {
+              subjects: {
+                class1: Array.isArray(pg.subjects && pg.subjects.class1) && pg.subjects.class1.length ? pg.subjects.class1 : ['Môn học chung'],
+                class2: Array.isArray(pg.subjects && pg.subjects.class2) && pg.subjects.class2.length ? pg.subjects.class2 : ['Môn học chung'],
+              },
+              records: (pg.records && typeof pg.records === 'object') ? pg.records : {},
+            };
+          }
+        } catch (e) { /* keep default */ }
+      }
+
+      const savedPGrades = safeGetStorage(STORAGE_KEY_PERSONAL_GRADES);
+      if (savedPGrades) {
+        try {
+          const pgr = JSON.parse(savedPGrades);
+          if (pgr && typeof pgr === 'object') state.personalGrades = pgr;
+        } catch (e) { state.personalGrades = {}; }
       }
 
       const savedUsers = safeGetStorage(STORAGE_KEY_USERS);
@@ -3018,7 +3170,7 @@
           rank: 100,
           isDefault: false,
           isSystemAdmin: true,
-          perms: { canAddDocs: true, canDeleteDocs: true, canViewMemberDetails: true, canManageLowerUsers: true, canAccessClass1: true, canAccessClass2: true, canAccessCommander: true, canReportAttendance: true },
+          perms: { canAddDocs: true, canDeleteDocs: true, canViewMemberDetails: true, canManageLowerUsers: true, canAccessClass1: true, canAccessClass2: true, canAccessCommander: true, canReportAttendance: true, canManageGrades: true },
         },
         {
           id: 'role-commander',
@@ -3027,7 +3179,7 @@
           rank: 30,
           isDefault: false,
           isSystemAdmin: false,
-          perms: { canAddDocs: true, canDeleteDocs: false, canViewMemberDetails: true, canManageLowerUsers: true, canAccessClass1: true, canAccessClass2: true, canAccessCommander: true, canReportAttendance: true },
+          perms: { canAddDocs: true, canDeleteDocs: false, canViewMemberDetails: true, canManageLowerUsers: true, canAccessClass1: true, canAccessClass2: true, canAccessCommander: true, canReportAttendance: true, canManageGrades: true },
         },
         {
           id: 'role-class1',
@@ -3036,7 +3188,7 @@
           rank: 20,
           isDefault: false,
           isSystemAdmin: false,
-          perms: { canAddDocs: true, canDeleteDocs: false, canViewMemberDetails: false, canManageLowerUsers: false, canAccessClass1: true, canAccessClass2: false, canReportAttendance: true },
+          perms: { canAddDocs: true, canDeleteDocs: false, canViewMemberDetails: false, canManageLowerUsers: false, canAccessClass1: true, canAccessClass2: false, canReportAttendance: true, canManageGrades: false },
         },
         {
           id: 'role-class2',
@@ -3045,7 +3197,7 @@
           rank: 20,
           isDefault: false,
           isSystemAdmin: false,
-          perms: { canAddDocs: true, canDeleteDocs: false, canViewMemberDetails: false, canManageLowerUsers: false, canAccessClass1: false, canAccessClass2: true, canReportAttendance: true },
+          perms: { canAddDocs: true, canDeleteDocs: false, canViewMemberDetails: false, canManageLowerUsers: false, canAccessClass1: false, canAccessClass2: true, canReportAttendance: true, canManageGrades: false },
         },
         {
           id: 'role-student',
@@ -3054,7 +3206,7 @@
           rank: 10,
           isDefault: true,
           isSystemAdmin: false,
-          perms: { canAddDocs: false, canDeleteDocs: false, canViewMemberDetails: false, canManageLowerUsers: false, canAccessClass1: false, canAccessClass2: false, canReportAttendance: false },
+          perms: { canAddDocs: false, canDeleteDocs: false, canViewMemberDetails: false, canManageLowerUsers: false, canAccessClass1: false, canAccessClass2: false, canReportAttendance: false, canManageGrades: false },
         },
       ];
     }
@@ -3189,6 +3341,20 @@
     function canCurrentUserReportAttendance() {
       const obj = getCurrentUserRoleObj();
       return Boolean(obj && (obj.isSystemAdmin || (obj.perms && obj.perms.canReportAttendance)));
+    }
+
+    function canCurrentUserManageGrades() {
+      const obj = getCurrentUserRoleObj();
+      return Boolean(obj && (obj.isSystemAdmin || (obj.perms && obj.perms.canManageGrades)));
+    }
+
+    function canCurrentUserViewClassGrades(classId) {
+      if (classId !== 'class1' && classId !== 'class2') return false;
+      return canCurrentUserAccessSpace(classId);
+    }
+
+    function canCurrentUserEditClassGrades(classId) {
+      return canCurrentUserViewClassGrades(classId) && canCurrentUserManageGrades();
     }
 
     function normalizePhone(raw) {
@@ -3491,6 +3657,7 @@
               ${permToggle('canAccessClass2', 'Vào Y56A2', Boolean(p.canAccessClass2))}
               ${permToggle('canAccessCommander', 'Vào Ban chỉ huy', Boolean(p.canAccessCommander))}
               ${permToggle('canReportAttendance', 'Báo quân số', Boolean(p.canReportAttendance))}
+              ${permToggle('canManageGrades', 'Điền điểm lớp', Boolean(p.canManageGrades))}
             </div>
           </div>
         `;
@@ -4194,6 +4361,8 @@
           pullUsersFromCloud(true);
           pullRostersFromCloud(true);
           pullAttendanceFromCloud(true);
+          pullGradesFromCloud(true);
+          pullPersonalGradesFromCloud(true);
         }
       }, 60000);
     }
@@ -4774,6 +4943,7 @@
         ['class2', 'spaceTabClass2Btn'],
         ['commander', 'spaceTabCommanderBtn'],
         ['attendance', 'spaceTabAttendanceBtn'],
+        ['grades', 'spaceTabGradesBtn'],
       ];
       tabs.forEach(([key, id]) => {
         const btn = document.getElementById(id);
@@ -4786,11 +4956,19 @@
 
       const docsWrap = document.getElementById('docsWorkspaceWrap');
       const attSec = document.getElementById('attendanceSection');
+      const gradesSec = document.getElementById('gradesSection');
       const lockedSec = document.getElementById('classLockedNotice');
       const lockedTitle = document.getElementById('classLockedTitle');
 
-      if (state.activeSpace === 'attendance') {
+      if (state.activeSpace === 'grades') {
         if (docsWrap) docsWrap.classList.add('hidden');
+        if (attSec) attSec.classList.add('hidden');
+        if (lockedSec) lockedSec.classList.add('hidden');
+        if (gradesSec) gradesSec.classList.remove('hidden');
+        renderGradesSection();
+      } else if (state.activeSpace === 'attendance') {
+        if (docsWrap) docsWrap.classList.add('hidden');
+        if (gradesSec) gradesSec.classList.add('hidden');
         if (!canAtt) {
           if (attSec) attSec.classList.add('hidden');
           if (lockedSec) lockedSec.classList.remove('hidden');
@@ -4803,6 +4981,7 @@
       } else if ((state.activeSpace === 'class1' && !canC1) || (state.activeSpace === 'class2' && !canC2) || (state.activeSpace === 'commander' && !canCmd)) {
         if (docsWrap) docsWrap.classList.add('hidden');
         if (attSec) attSec.classList.add('hidden');
+        if (gradesSec) gradesSec.classList.add('hidden');
         if (lockedSec) lockedSec.classList.remove('hidden');
         if (lockedTitle) {
           lockedTitle.textContent = state.activeSpace === 'commander'
@@ -4813,6 +4992,7 @@
         }
       } else {
         if (attSec) attSec.classList.add('hidden');
+        if (gradesSec) gradesSec.classList.add('hidden');
         if (lockedSec) lockedSec.classList.add('hidden');
         if (docsWrap) docsWrap.classList.remove('hidden');
 
@@ -4935,6 +5115,263 @@
       lucide.createIcons();
     }
 
+    // ==================== CUSTOM PERSONAL TABLE & STANDARD CALCULATOR ====================
+    function getDefaultPersonalSheet() {
+      return {
+        columns: ['Môn học', '15 phút', '1 tiết', 'Điểm thi', 'Rèn luyện', 'ĐTB / Ghi chú'],
+        rows: [
+          ['Môn 1', '', '', '', '', ''],
+          ['Môn 2', '', '', '', '', ''],
+          ['Môn 3', '', '', '', '', ''],
+        ],
+      };
+    }
+
+    function savePersonalGradesLocal() {
+      safeSetStorage(STORAGE_KEY_PERSONAL_GRADES, JSON.stringify(state.personalGrades || {}));
+    }
+
+    function getOwnGradeBucketKey() {
+      if (state.currentUser && state.currentUser.id) {
+        return String(state.currentUser.id).trim();
+      }
+      const email = state.currentUser && state.currentUser.email ? state.currentUser.email.trim().toLowerCase() : 'guest';
+      return (email || 'guest').replace(/[^a-z0-9._-]/g, '_');
+    }
+
+    function getCurrentUserGradeBucketKey() {
+      // Non-admins are strictly locked to their own private UID; only Admin can switch target UID
+      if (isCurrentUserAdmin() && state.activeSheetTargetUid) {
+        return String(state.activeSheetTargetUid).trim();
+      }
+      return getOwnGradeBucketKey();
+    }
+
+    function getTargetUserEmailForBucket(uid) {
+      const ownUid = getOwnGradeBucketKey();
+      if (!uid || uid === ownUid) return (state.currentUser && state.currentUser.email) || '';
+      const found = (state.users || []).find((u) => u && String(u.id || '').trim() === String(uid).trim());
+      return (found && found.email) || '';
+    }
+
+    function getMyPersonalSheet(overrideUid = '') {
+      const key = (isCurrentUserAdmin() && overrideUid) ? String(overrideUid).trim() : getCurrentUserGradeBucketKey();
+      if (!state.personalGrades || typeof state.personalGrades !== 'object') state.personalGrades = {};
+      const entry = state.personalGrades[key];
+      if (!entry || !Array.isArray(entry.columns) || !Array.isArray(entry.rows) || entry.columns.length === 0) {
+        state.personalGrades[key] = getDefaultPersonalSheet();
+      }
+      return state.personalGrades[key];
+    }
+
+    function buildFirestorePersonalGradesUrl(overrideUid = '') {
+      if (!hasActiveSyncApi() || state.syncApiConfig.provider !== 'firebase-firestore') return null;
+      if (!state.currentUser) return null;
+      const targetUid = (isCurrentUserAdmin() && overrideUid) ? String(overrideUid).trim() : getCurrentUserGradeBucketKey();
+      const docId = encodeURIComponent(targetUid);
+      let base = (state.syncApiConfig.endpointUrl || '').trim();
+      if (!/^https?:\/\//i.test(base)) {
+        return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(base)}/databases/(default)/documents/personal_grades/${docId}`;
+      }
+      const rootMatch = base.match(/^(https?:\/\/firestore\.googleapis\.com\/v1\/projects\/[^/]+\/databases\/[^/]+\/documents)/i);
+      if (rootMatch) {
+        return `${rootMatch[1]}/personal_grades/${docId}`;
+      }
+      return base.replace(/\/[^/]+\/[^/]+$/, `/personal_grades/${docId}`);
+    }
+
+    async function pullPersonalGradesFromCloud(silent = true, overrideUid = '') {
+      const targetUid = (isCurrentUserAdmin() && overrideUid) ? String(overrideUid).trim() : getCurrentUserGradeBucketKey();
+      const url = buildFirestorePersonalGradesUrl(targetUid);
+      if (!url) return false;
+      try {
+        const token = state.currentUser && state.currentUser.idToken;
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) headers.Authorization = `Bearer ${token}`;
+        let res = await fetch(url, { method: 'GET', headers });
+        if (res.status === 401) {
+          const ok = await refreshFirebaseIdToken();
+          if (ok && state.currentUser && state.currentUser.idToken) {
+            headers.Authorization = `Bearer ${state.currentUser.idToken}`;
+            res = await fetch(url, { method: 'GET', headers });
+          }
+        }
+        if (res.status === 404) {
+          if (!silent) showToast('Học viên này chưa lưu bảng điểm riêng nào trên Cloud (đang hiển thị bảng mẫu).');
+          if (state.activeSpace === 'grades') renderGradesSection();
+          return true;
+        }
+        if (!res.ok) {
+          if (!silent) showToast(`Không thể đồng bộ bảng cá nhân (HTTP ${res.status}).`, 'error');
+          return false;
+        }
+        const data = await res.json();
+        if (data && data.fields && data.fields.payload && typeof data.fields.payload.stringValue === 'string') {
+          const parsed = JSON.parse(data.fields.payload.stringValue);
+          if (parsed && Array.isArray(parsed.columns) && Array.isArray(parsed.rows)) {
+            state.personalGrades[targetUid] = parsed;
+            savePersonalGradesLocal();
+            if (state.activeSpace === 'grades') renderGradesSection();
+          }
+        }
+        return true;
+      } catch (_e) {
+        if (!silent) showToast('Không thể đồng bộ bảng cá nhân từ Cloud.', 'error');
+        return false;
+      }
+    }
+
+    async function pushPersonalGradesToCloud(silent = true, overrideUid = '') {
+      const targetUid = (isCurrentUserAdmin() && overrideUid) ? String(overrideUid).trim() : getCurrentUserGradeBucketKey();
+      const url = buildFirestorePersonalGradesUrl(targetUid);
+      if (!url) return false;
+      try {
+        const mySheet = getMyPersonalSheet(targetUid);
+        const token = state.currentUser && state.currentUser.idToken;
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) headers.Authorization = `Bearer ${token}`;
+        const body = JSON.stringify({
+          fields: {
+            ownerEmail: { stringValue: getTargetUserEmailForBucket(targetUid) },
+            payload: { stringValue: JSON.stringify(mySheet) },
+            updatedAt: { stringValue: new Date().toISOString() },
+          },
+        });
+        let res = await fetch(url, { method: 'PATCH', headers, body });
+        if (res.status === 401) {
+          const ok = await refreshFirebaseIdToken();
+          if (ok && state.currentUser && state.currentUser.idToken) {
+            headers.Authorization = `Bearer ${state.currentUser.idToken}`;
+            res = await fetch(url, { method: 'PATCH', headers, body });
+          }
+        }
+        if (!res.ok) {
+          if (!silent) showToast(`Không thể lưu bảng cá nhân lên Cloud (HTTP ${res.status}).`, 'error');
+          return false;
+        }
+        if (!silent) showToast('Đã lưu bảng riêng lên Cloud!', 'success');
+        return true;
+      } catch (_e) {
+        if (!silent) showToast('Lỗi kết nối khi lưu bảng cá nhân.', 'error');
+        return false;
+      }
+    }
+
+    // Keep compatibility no-op wrappers for any sync references
+    async function pullGradesFromCloud(silent = true) {
+      return pullPersonalGradesFromCloud(silent);
+    }
+    async function pushGradesToCloud(silent = true) {
+      return pushPersonalGradesToCloud(silent);
+    }
+
+    function renderAdminSheetSelector() {
+      const bar = document.getElementById('adminSheetSelectorBar');
+      const sel = document.getElementById('adminSheetTargetSelect');
+      if (!bar || !sel) return;
+      const admin = isCurrentUserAdmin();
+      bar.classList.toggle('hidden', !admin);
+      if (!admin) {
+        state.activeSheetTargetUid = '';
+        return;
+      }
+      const ownUid = getOwnGradeBucketKey();
+      if (!state.activeSheetTargetUid) state.activeSheetTargetUid = ownUid;
+      const opts = [{ uid: ownUid, label: `Bảng của tôi (${(state.currentUser && state.currentUser.name) || 'Admin'})` }];
+      (state.users || []).forEach((u) => {
+        if (!u || !u.id) return;
+        const uid = String(u.id).trim();
+        if (!uid || uid === ownUid || opts.some((o) => o.uid === uid)) return;
+        opts.push({ uid, label: `${u.name || 'Học viên'} (${u.email || uid})` });
+      });
+      if (!opts.some((o) => o.uid === state.activeSheetTargetUid)) {
+        state.activeSheetTargetUid = ownUid;
+      }
+      sel.innerHTML = opts.map((o) => `<option value="${escapeHtml(o.uid)}" ${o.uid === state.activeSheetTargetUid ? 'selected' : ''}>${escapeHtml(o.label)}</option>`).join('');
+    }
+
+    function renderGradesSection() {
+      renderAdminSheetSelector();
+      const container = document.getElementById('customSheetContainer');
+      if (!container) return;
+      const sheet = getMyPersonalSheet();
+      const cols = sheet.columns;
+      const rows = sheet.rows;
+
+      const headHtml = cols.map((colName, cIdx) => `
+        <th class="p-1.5 border border-slate-200 dark:border-slate-700 bg-slate-100/90 dark:bg-slate-800/90 min-w-[105px]">
+          <div class="flex items-center gap-1">
+            <input type="text" data-sheet-col="${cIdx}" value="${escapeHtml(colName)}" placeholder="Tên cột..." class="w-full px-1.5 py-1 text-xs font-bold bg-transparent text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 rounded focus:outline-none" />
+            ${cols.length > 1 ? `<button type="button" data-sheet-del-col="${cIdx}" class="p-0.5 text-slate-400 hover:text-rose-500 shrink-0" title="Xóa cột này"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>` : ''}
+          </div>
+        </th>
+      `).join('');
+
+      const rowsHtml = rows.map((row, rIdx) => {
+        const cellsHtml = cols.map((_, cIdx) => {
+          const val = (row && row[cIdx] !== undefined) ? row[cIdx] : '';
+          return `
+            <td class="p-1 border border-slate-200 dark:border-slate-700">
+              <input type="text" data-sheet-r="${rIdx}" data-sheet-c="${cIdx}" value="${escapeHtml(val)}" class="w-full px-2 py-1.5 text-xs sm:text-sm bg-transparent text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 rounded focus:outline-none" />
+            </td>
+          `;
+        }).join('');
+        return `
+          <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+            <td class="px-2 py-1.5 text-xs text-center text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/50 w-9 font-medium">${rIdx + 1}</td>
+            ${cellsHtml}
+            <td class="p-1 text-center border border-slate-200 dark:border-slate-700 w-9">
+              <button type="button" data-sheet-del-row="${rIdx}" class="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40" title="Xóa dòng này">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr>
+                <th class="px-2 py-2 text-[11px] font-bold text-center text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 bg-slate-100/90 dark:bg-slate-800/90 w-9">#</th>
+                ${headHtml}
+                <th class="px-1.5 py-2 border border-slate-200 dark:border-slate-700 bg-slate-100/90 dark:bg-slate-800/90 w-9"></th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // Standard Handheld Calculator Logic
+    const stdCalcState = { expr: '', lastResult: '0', justEvaluated: false };
+
+    function formatCalcExprDisplay(expr) {
+      return String(expr || '').replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−');
+    }
+
+    function safeEvalArithmetic(rawExpr) {
+      const cleaned = String(rawExpr || '').replace(/\s+/g, '').replace(/%/g, '/100');
+      if (!cleaned || !/^[0-9+\-*/().]+$/.test(cleaned)) return null;
+      try {
+        const val = Function('"use strict"; return (' + cleaned + ')')();
+        if (typeof val !== 'number' || !Number.isFinite(val)) return null;
+        return Math.round(val * 100000000) / 100000000;
+      } catch (_e) {
+        return null;
+      }
+    }
+
+    function updateStdCalcUI() {
+      const exprEl = document.getElementById('stdCalcExpr');
+      const dispEl = document.getElementById('stdCalcDisplay');
+      if (exprEl) exprEl.textContent = formatCalcExprDisplay(stdCalcState.expr);
+      if (dispEl) dispEl.textContent = stdCalcState.justEvaluated ? stdCalcState.lastResult : (formatCalcExprDisplay(stdCalcState.expr) || '0');
+    }
+
     function buildFirestoreCategoriesUrl() {
       if (!hasActiveSyncApi() || state.syncApiConfig.provider !== 'firebase-firestore') return null;
       let base = (state.syncApiConfig.endpointUrl || '').trim();
@@ -5009,6 +5446,8 @@
       await pullUsersFromCloud(silent);
       await pullRostersFromCloud(true);
       await pullAttendanceFromCloud(true);
+      await pullGradesFromCloud(true);
+      await pullPersonalGradesFromCloud(true);
     }
 
     async function pushAllToCloud(silent = false) {
@@ -5017,6 +5456,8 @@
       await pushUsersToCloud(silent);
       await pushRostersToCloud(true);
       await pushAttendanceToCloud(true);
+      await pushGradesToCloud(true);
+      await pushPersonalGradesToCloud(true);
       await pushDocsToSyncApi(silent);
     }
 
@@ -5312,16 +5753,222 @@
       });
 
       // Space & Class Tabs wiring
-      ['spaceTabSharedBtn', 'spaceTabClass1Btn', 'spaceTabClass2Btn', 'spaceTabCommanderBtn', 'spaceTabAttendanceBtn'].forEach((btnId) => {
+      ['spaceTabSharedBtn', 'spaceTabClass1Btn', 'spaceTabClass2Btn', 'spaceTabCommanderBtn', 'spaceTabAttendanceBtn', 'spaceTabGradesBtn'].forEach((btnId) => {
         const el = document.getElementById(btnId);
         if (!el) return;
         el.addEventListener('click', () => {
           state.activeSpace = el.getAttribute('data-space-tab') || 'shared';
           state.category = 'Tất cả';
           updateSpaceTabsUI();
-          if (state.activeSpace !== 'attendance') renderAll();
+          if (state.activeSpace !== 'attendance' && state.activeSpace !== 'grades') renderAll();
         });
       });
+
+      // Admin student table selector wiring
+      const adminSheetSel = document.getElementById('adminSheetTargetSelect');
+      if (adminSheetSel) {
+        adminSheetSel.addEventListener('change', async (e) => {
+          if (!isCurrentUserAdmin()) return;
+          state.activeSheetTargetUid = e.target.value;
+          renderGradesSection();
+          if (hasActiveSyncApi()) await pullPersonalGradesFromCloud(false, state.activeSheetTargetUid);
+        });
+      }
+      const adminSheetReloadBtn = document.getElementById('adminSheetReloadBtn');
+      if (adminSheetReloadBtn) {
+        adminSheetReloadBtn.addEventListener('click', async () => {
+          if (!isCurrentUserAdmin()) return;
+          if (hasActiveSyncApi()) {
+            await pullPersonalGradesFromCloud(false, state.activeSheetTargetUid);
+            showToast('Đã tải lại bảng điểm từ Cloud!', 'success');
+          }
+        });
+      }
+
+      // Custom Personal Sheet & Standard Calculator wiring
+      let sheetAutoSaveTimer = null;
+      const scheduleSheetCloudSave = () => {
+        savePersonalGradesLocal();
+        if (sheetAutoSaveTimer) clearTimeout(sheetAutoSaveTimer);
+        sheetAutoSaveTimer = setTimeout(() => {
+          if (hasActiveSyncApi()) pushPersonalGradesToCloud(true);
+        }, 1200);
+      };
+
+      const sheetAddColBtn = document.getElementById('sheetAddColBtn');
+      if (sheetAddColBtn) {
+        sheetAddColBtn.addEventListener('click', () => {
+          const sheet = getMyPersonalSheet();
+          sheet.columns.push(`Cột ${sheet.columns.length + 1}`);
+          sheet.rows.forEach((r) => r.push(''));
+          renderGradesSection();
+          scheduleSheetCloudSave();
+        });
+      }
+
+      const sheetAddRowBtn = document.getElementById('sheetAddRowBtn');
+      if (sheetAddRowBtn) {
+        sheetAddRowBtn.addEventListener('click', () => {
+          const sheet = getMyPersonalSheet();
+          sheet.rows.push(sheet.columns.map(() => ''));
+          renderGradesSection();
+          scheduleSheetCloudSave();
+        });
+      }
+
+      const sheetResetBtn = document.getElementById('sheetResetBtn');
+      if (sheetResetBtn) {
+        sheetResetBtn.addEventListener('click', () => {
+          const key = getCurrentUserGradeBucketKey();
+          state.personalGrades[key] = getDefaultPersonalSheet();
+          renderGradesSection();
+          scheduleSheetCloudSave();
+          showToast('Đã đặt lại bảng mẫu!');
+        });
+      }
+
+      const sheetSaveBtn = document.getElementById('sheetSaveBtn');
+      if (sheetSaveBtn) {
+        sheetSaveBtn.addEventListener('click', () => {
+          savePersonalGradesLocal();
+          if (hasActiveSyncApi()) pushPersonalGradesToCloud(false);
+          else showToast('Đã lưu bảng cá nhân trên máy!', 'success');
+        });
+      }
+
+      const sheetCopyBtn = document.getElementById('sheetCopyBtn');
+      if (sheetCopyBtn) {
+        sheetCopyBtn.addEventListener('click', () => {
+          const sheet = getMyPersonalSheet();
+          const linesOut = [sheet.columns.join(' | ')];
+          sheet.rows.forEach((r, idx) => {
+            if (r.some((v) => String(v || '').trim() !== '')) {
+              linesOut.push(`${idx + 1}. ${r.map((v) => v || '—').join(' | ')}`);
+            }
+          });
+          copyTextToClipboard(linesOut.join('\n'));
+          showToast('Đã sao chép bảng cá nhân!', 'success');
+        });
+      }
+
+      const sheetContainer = document.getElementById('customSheetContainer');
+      if (sheetContainer) {
+        sheetContainer.addEventListener('input', (e) => {
+          const colInp = e.target.closest('input[data-sheet-col]');
+          if (colInp) {
+            const cIdx = parseInt(colInp.getAttribute('data-sheet-col'), 10);
+            const sheet = getMyPersonalSheet();
+            if (!Number.isNaN(cIdx) && cIdx < sheet.columns.length) {
+              sheet.columns[cIdx] = colInp.value;
+              scheduleSheetCloudSave();
+            }
+            return;
+          }
+          const cellInp = e.target.closest('input[data-sheet-r]');
+          if (cellInp) {
+            const rIdx = parseInt(cellInp.getAttribute('data-sheet-r'), 10);
+            const cIdx = parseInt(cellInp.getAttribute('data-sheet-c'), 10);
+            const sheet = getMyPersonalSheet();
+            if (!Number.isNaN(rIdx) && !Number.isNaN(cIdx) && sheet.rows[rIdx]) {
+              sheet.rows[rIdx][cIdx] = cellInp.value;
+              scheduleSheetCloudSave();
+            }
+          }
+        });
+
+        sheetContainer.addEventListener('click', (e) => {
+          const delColBtn = e.target.closest('button[data-sheet-del-col]');
+          if (delColBtn) {
+            const cIdx = parseInt(delColBtn.getAttribute('data-sheet-del-col'), 10);
+            const sheet = getMyPersonalSheet();
+            if (!Number.isNaN(cIdx) && sheet.columns.length > 1) {
+              sheet.columns.splice(cIdx, 1);
+              sheet.rows.forEach((r) => r.splice(cIdx, 1));
+              renderGradesSection();
+              scheduleSheetCloudSave();
+            }
+            return;
+          }
+          const delRowBtn = e.target.closest('button[data-sheet-del-row]');
+          if (delRowBtn) {
+            const rIdx = parseInt(delRowBtn.getAttribute('data-sheet-del-row'), 10);
+            const sheet = getMyPersonalSheet();
+            if (!Number.isNaN(rIdx)) {
+              sheet.rows.splice(rIdx, 1);
+              if (sheet.rows.length === 0) sheet.rows.push(sheet.columns.map(() => ''));
+              renderGradesSection();
+              scheduleSheetCloudSave();
+            }
+          }
+        });
+      }
+
+      // Standard Calculator Keypad Wiring
+      const stdCalcPad = document.getElementById('stdCalcPad');
+      if (stdCalcPad) {
+        stdCalcPad.addEventListener('click', (e) => {
+          const btn = e.target.closest('button');
+          if (!btn) return;
+          const act = btn.getAttribute('data-calc-act');
+          const key = btn.getAttribute('data-calc-key');
+          if (act === 'clear') {
+            stdCalcState.expr = '';
+            stdCalcState.lastResult = '0';
+            stdCalcState.justEvaluated = false;
+            updateStdCalcUI();
+            return;
+          }
+          if (act === 'back') {
+            if (stdCalcState.justEvaluated) {
+              stdCalcState.expr = '';
+              stdCalcState.lastResult = '0';
+              stdCalcState.justEvaluated = false;
+            } else {
+              stdCalcState.expr = stdCalcState.expr.slice(0, -1);
+            }
+            updateStdCalcUI();
+            return;
+          }
+          if (act === 'equals') {
+            if (!stdCalcState.expr) return;
+            const res = safeEvalArithmetic(stdCalcState.expr);
+            if (res === null) {
+              stdCalcState.lastResult = 'Lỗi';
+              stdCalcState.justEvaluated = true;
+            } else {
+              stdCalcState.lastResult = String(res);
+              stdCalcState.justEvaluated = true;
+            }
+            updateStdCalcUI();
+            return;
+          }
+          if (key) {
+            if (stdCalcState.justEvaluated) {
+              if (/^[+\-*/%]$/.test(key) && stdCalcState.lastResult !== 'Lỗi') {
+                stdCalcState.expr = stdCalcState.lastResult + key;
+              } else {
+                stdCalcState.expr = key;
+              }
+              stdCalcState.justEvaluated = false;
+            } else {
+              stdCalcState.expr += key;
+            }
+            updateStdCalcUI();
+          }
+        });
+      }
+
+      const stdCalcCopyBtn = document.getElementById('stdCalcCopyBtn');
+      if (stdCalcCopyBtn) {
+        stdCalcCopyBtn.addEventListener('click', () => {
+          const disp = document.getElementById('stdCalcDisplay');
+          const txt = disp ? disp.textContent.trim() : '0';
+          if (txt && txt !== 'Lỗi') {
+            copyTextToClipboard(txt);
+            showToast(`Đã sao chép kết quả: ${txt}`, 'success');
+          }
+        });
+      }
 
       // 2-Class Roster Editor & Vertical Roll Call wiring
       document.getElementById('toggleRosterEditorBtn').addEventListener('click', () => {
@@ -5745,6 +6392,7 @@
             canAccessClass2: document.getElementById('permCanAccessClass2').checked,
             canAccessCommander: document.getElementById('permCanAccessCommander').checked,
             canReportAttendance: document.getElementById('permCanReportAttendance').checked,
+            canManageGrades: document.getElementById('permCanManageGrades').checked,
           },
         };
         state.roles.push(newRoleObj);
