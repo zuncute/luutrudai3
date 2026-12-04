@@ -472,6 +472,11 @@
     }
     .modal-backdrop {
       overscroll-behavior: contain;
+      padding: max(0.75rem, env(safe-area-inset-top)) 0.75rem max(0.75rem, env(safe-area-inset-bottom)) !important;
+    }
+    .modal-panel {
+      max-height: 86vh !important;
+      max-height: 86dvh !important;
     }
     .modal-panel, .overflow-y-auto, .overflow-x-auto {
       -webkit-overflow-scrolling: touch;
@@ -1350,7 +1355,7 @@
   <div id="viewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm modal-backdrop">
     <div class="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[90vh] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden modal-panel">
       <!-- Modal Header -->
-      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
+      <div class="shrink-0 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
         <div class="flex items-start gap-3 min-w-0">
           <div id="viewDocIconWrap" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"></div>
           <div class="min-w-0">
@@ -1364,7 +1369,7 @@
       </div>
 
       <!-- Modal Body -->
-      <div class="p-5 overflow-y-auto scrollbar-thin flex-1 space-y-4">
+      <div class="flex-1 min-h-0 p-5 pb-7 overflow-y-auto scrollbar-thin space-y-4">
         <p id="viewDocDesc" class="text-sm text-slate-600 dark:text-slate-300"></p>
         <div id="viewDocTags" class="flex flex-wrap gap-1.5"></div>
 
@@ -1455,7 +1460,7 @@
   <!-- ==================== ADD DOCUMENT MODAL ==================== -->
   <div id="addModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm modal-backdrop">
     <div class="bg-white dark:bg-slate-900 w-full max-w-xl max-h-[90vh] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden modal-panel">
-      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div class="shrink-0 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <h2 class="text-base sm:text-lg font-bold">Thêm tài liệu mới</h2>
         <button id="closeAddModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Đóng">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -1463,7 +1468,7 @@
       </div>
 
       <!-- Mode Tabs -->
-      <div class="px-5 pt-4">
+      <div class="shrink-0 px-5 pt-3.5">
         <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium">
           <button id="addTabLinkBtn" type="button" class="py-2 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all">
             Link / Ghi chú trực tiếp
@@ -1474,7 +1479,7 @@
         </div>
       </div>
 
-      <form id="addDocForm" class="p-5 overflow-y-auto scrollbar-thin space-y-4">
+      <form id="addDocForm" class="flex-1 min-h-0 p-5 pb-7 overflow-y-auto scrollbar-thin space-y-4">
         <!-- File Upload Dropzone (only in file tab) -->
         <div id="fileUploadSection" class="hidden">
           <label for="docFileInput" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 rounded-xl p-5 text-center cursor-pointer transition-colors bg-slate-50/70 dark:bg-slate-800/40">
@@ -1598,7 +1603,7 @@
   <!-- ==================== USER & API KEY MODAL ==================== -->
   <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm modal-backdrop">
     <div class="bg-white dark:bg-slate-900 w-full max-w-2xl max-h-[90vh] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden modal-panel">
-      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div class="shrink-0 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i data-lucide="shield-check" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
           <h2 class="text-base sm:text-lg font-bold">Quản lý Tài khoản User</h2>
@@ -1608,6 +1613,8 @@
         </button>
       </div>
 
+      <!-- Unified Scrollable Body for Mobile & Desktop -->
+      <div class="flex-1 min-h-0 overflow-y-auto scrollbar-thin pb-6">
       <!-- Current Logged-in Session Bar -->
       <div id="loggedInUserBar" class="hidden px-5 py-3.5 bg-emerald-50/70 dark:bg-slate-800/70 border-b border-slate-200/80 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -1711,7 +1718,7 @@
         </div>
       </div>
 
-      <div id="adminAuthPanelsWrap" class="p-5 overflow-y-auto scrollbar-thin space-y-4">
+      <div id="adminAuthPanelsWrap" class="p-5 space-y-4">
         <!-- Tab 1: Create User / Login -->
         <div id="authAccountPanel" class="space-y-4">
           <div class="flex items-center justify-between gap-2">
@@ -1864,13 +1871,14 @@
           </div>
         </div>
       </div>
+      </div>
     </div>
   </div>
 
   <!-- ==================== CLOUD DOCS SYNC API MODAL (ADMIN) ==================== -->
   <div id="syncApiModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm modal-backdrop">
     <div class="bg-white dark:bg-slate-900 w-full max-w-xl max-h-[90vh] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden modal-panel">
-      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div class="shrink-0 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i data-lucide="cloud" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
           <h2 class="text-base sm:text-lg font-bold">API Đồng bộ tài liệu cho mọi người</h2>
@@ -1880,7 +1888,7 @@
         </button>
       </div>
 
-      <div class="p-5 overflow-y-auto scrollbar-thin space-y-4">
+      <div class="flex-1 min-h-0 p-5 pb-7 overflow-y-auto scrollbar-thin space-y-4">
         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
           Gắn API lưu trữ đám mây để mỗi khi Admin hoặc Thành viên thêm/xóa tài liệu, <strong>tất cả mọi người đăng nhập vào web đều tự động nhận được danh sách tài liệu mới nhất</strong>.
         </p>
@@ -1933,7 +1941,7 @@
 
   <!-- ==================== CONFIRM DELETE MODAL ==================== -->
   <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm modal-backdrop">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4 modal-panel">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4 overflow-y-auto modal-panel">
       <div class="flex items-start gap-3">
         <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
           <i data-lucide="alert-triangle" class="w-5 h-5"></i>
